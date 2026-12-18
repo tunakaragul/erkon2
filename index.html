@@ -96,7 +96,7 @@
   .logo img{height:54px;width:auto;display:block;filter:brightness(0) invert(1);transition:filter .3s,height .4s var(--ease)}
   .logo .logo-txt{display:none}
   .logo.nologo .logo-txt{display:block}
-  nav ul{display:flex;gap:36px;align-items:center}
+  nav ul{display:flex;gap:30px;align-items:center}
   nav ul a{position:relative;color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:8px 0;transition:color .3s}
   nav ul a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
   nav ul a:not(.cta):hover::after,nav ul a.active::after{transform:scaleX(1)}
@@ -150,6 +150,21 @@
   .hero-strip .ph{display:flex;gap:10px 30px;flex-wrap:wrap}
   .hero-strip .ph a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
   .hero-strip .ph a:hover{border-color:#fff}
+
+  /* Yılbaşı Özel bölümü */
+  .xmas{background:var(--tint);padding:100px 0}
+  .xmas-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .xmas-photo{position:relative;display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;overflow:hidden;box-shadow:var(--shadow-md)}
+  .xmas-photo::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.7);pointer-events:none}
+  .xmas-photo img{display:block;width:100%;height:auto;max-height:680px;object-fit:cover;transition:transform .8s var(--ease)}
+  .xmas-photo:hover img{transform:scale(1.03)}
+  .xmas-tag{position:absolute;left:0;top:24px;z-index:1;background:var(--primary);color:#fff;font-weight:900;font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;padding:10px 22px 10px 18px}
+  .xmas-text .script{text-align:left}
+  .xmas-text h2{text-align:left}
+  .xmas-text .orn{justify-content:flex-start;margin-bottom:26px}
+  .xmas-text .orn::before{display:none}
+  .xmas-text p{font-size:1.08rem;margin-bottom:12px;max-width:480px}
+  .xmas-text .btn-row{margin-top:28px}
 
   #hakkimizda{background:linear-gradient(#fff,var(--tint) 140%)}
   .about{max-width:760px;margin-inline:auto;text-align:center}
@@ -306,6 +321,16 @@
     .hero-strip .wrap{justify-content:center;text-align:center}
     .hero-strip .ph{justify-content:center;gap:4px 18px}
 
+    .xmas{padding:64px 0}
+    .xmas-grid{grid-template-columns:1fr;gap:34px}
+    .xmas-photo img{max-height:none}
+    .xmas-tag{font-size:.66rem;top:16px;padding:8px 16px 8px 12px}
+    .xmas-text,.xmas-text .script,.xmas-text h2{text-align:center}
+    .xmas-text .orn{justify-content:center}
+    .xmas-text .orn::before{display:block}
+    .xmas-text p{margin-inline:auto}
+    .xmas-text .btn-row{flex-direction:column;align-items:stretch}
+
     .stats{margin-top:40px}
     .stats > div{padding:24px 6px}
     .stats b{font-size:2.2rem}
@@ -349,6 +374,7 @@
     .mobile-bar a:active{background:var(--tint);color:var(--primary-dark)}
     .mobile-bar a span{font-size:1.2rem;line-height:1}
   }
+  @media(max-width:1000px) and (min-width:861px){nav ul{gap:20px}}
   @media(max-width:380px){.logo small{letter-spacing:.2em}.btn{padding-inline:22px}}
   @media(prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
@@ -371,6 +397,7 @@
       </a>
       <button class="burger" id="burger" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
       <ul id="links">
+        <li id="navYilbasi"><a href="#yilbasi">Yılbaşı</a></li>
         <li><a href="#hakkimizda">Hakkımızda</a></li>
         <li><a href="#menu">Menü</a></li>
         <li><a href="#yoresel">Yöresel</a></li>
@@ -392,7 +419,7 @@
       <a class="btn light" href="#iletisim">Şubeleri Gör &amp; Ara</a>
     </div>
   </div>
-  <a class="scroll-cue" href="#hakkimizda" aria-label="Aşağı kaydır"></a>
+  <a class="scroll-cue" href="#yilbasi" aria-label="Aşağı kaydır"></a>
   <div class="hero-strip">
     <div class="wrap">
       <span class="status" id="status"><span class="dot"></span><span id="statusText">Çalışma saatleri: 10:00 - 22:00</span></span>
@@ -400,6 +427,25 @@
         <a href="tel:+902164105020">Bostancı: 0216 410 50 20</a>
         <a href="tel:+902164426642">Maltepe: 0216 442 66 42</a>
       </span>
+    </div>
+  </div>
+</section>
+
+<section class="xmas" id="yilbasi">
+  <div class="wrap xmas-grid">
+    <button type="button" class="xmas-photo reveal" id="xmasPhoto" aria-label="Yılbaşı özel görselini büyüt">
+      <img id="xmasImg" alt="Yılbaşı özel menü">
+      <span class="xmas-tag">Yılbaşı Özel</span>
+    </button>
+    <div class="xmas-text reveal" style="--d:.12s">
+      <span class="script">Yeni yıla özel</span>
+      <h2>Yılbaşı Özel</h2>
+      <div class="orn"><i></i></div>
+      <p>Yeni yıla özel hazırladığımız menümüzün detayları ve rezervasyon için bize yazabilir ya da şubelerimizi arayabilirsiniz.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://wa.me/905334401042?text=Merhaba%2C%20y%C4%B1lba%C5%9F%C4%B1%20%C3%B6zel%20men%C3%BCs%C3%BC%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile Rezervasyon</a>
+        <a class="btn outline" href="#iletisim">Şubeleri Gör</a>
+      </div>
     </div>
   </div>
 </section>
@@ -623,7 +669,7 @@
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Ürün görseli" aria-hidden="true">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Görsel" aria-hidden="true">
   <div class="lb-card">
     <button class="lb-close" id="lbClose" aria-label="Kapat">✕</button>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="Önceki ürün">←</button>
@@ -640,10 +686,10 @@
 <div class="promo" id="promo" role="dialog" aria-modal="true" aria-label="Kampanya" aria-hidden="true">
   <div class="promo-card">
     <button class="promo-close" id="promoClose" aria-label="Kapat">✕</button>
-    <img id="promoImg" src="popup.jpeg" alt="Kuzu tandır ve iç pilav özel menü">
+    <img id="promoImg" alt="Yılbaşı özel menü">
     <div class="promo-actions">
-      <a class="btn" href="https://wa.me/905334401042?text=Merhaba%2C%20kuzu%20tand%C4%B1r%20ve%20i%C3%A7%20pilav%20men%C3%BCs%C3%BC%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile Sipariş</a>
-      <a class="btn outline" href="#iletisim" id="promoCall">Şubeleri Gör</a>
+      <a class="btn" href="https://wa.me/905334401042?text=Merhaba%2C%20y%C4%B1lba%C5%9F%C4%B1%20%C3%B6zel%20men%C3%BCs%C3%BC%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile Rezervasyon</a>
+      <a class="btn outline" href="#yilbasi" id="promoCall">Detaylar</a>
     </div>
   </div>
 </div>
@@ -683,6 +729,15 @@
     document.getElementById('statusText').textContent = open ? "Şu an açığız · 22:00'ye kadar" : "Şu an kapalı · 10:00'da açılıyoruz";
   })();
 
+  // Yılbaşı görseli: popup.* dosyasını farklı uzantılarla dener
+  const PROMO_FILES = ['popup.jpeg','popup.jpg','popup.png','popup.webp'];
+  function loadFirst(img, files, ok, fail){
+    let i = 0;
+    img.onload = () => ok && ok();
+    img.onerror = () => { i++; if (i < files.length) img.src = files[i]; else fail && fail(); };
+    img.src = files[0];
+  }
+
   (function(){
     const tabs = [...document.querySelectorAll('.tab')], panels = document.querySelectorAll('.panel');
     const select = (t, focus) => {
@@ -701,9 +756,8 @@
     });
   })();
 
-  // Menü görselleri + popup
+  // Menü görselleri + büyütme penceresi
   (function(){
-    // Fotoğraflar index.html ile aynı klasörde. Listede olmayan ürünlerde görsel gösterilmez.
     const PHOTOS = {
       "Etli Ekmek": "etliekmek.jpg",
       "Yumurtalı Etli Ekmek": "yumurtalietliekmek.jpg",
@@ -765,6 +819,7 @@
 
     function render(){
       const it = list[cur];
+      lbImg.style.objectFit = '';
       lbImg.src = it.src; lbImg.alt = it.name;
       lbTitle.textContent = it.name; lbDesc.textContent = it.desc;
       lbCount.textContent = (cur + 1) + ' / ' + list.length;
@@ -807,6 +862,21 @@
       const dx = e.changedTouches[0].clientX - x0;
       if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
       x0 = null;
+    });
+
+    // Yılbaşı Özel görselini aynı pencerede, kırpmadan aç
+    const xBtn = document.getElementById('xmasPhoto'), xImg = document.getElementById('xmasImg');
+    const xSection = document.getElementById('yilbasi'), xNav = document.getElementById('navYilbasi');
+    loadFirst(xImg, PROMO_FILES, null, () => { xSection.remove(); xNav.remove(); });
+    xBtn.addEventListener('click', () => {
+      opener = xBtn;
+      lbImg.style.objectFit = 'contain';
+      lbImg.src = xImg.currentSrc || xImg.src; lbImg.alt = 'Yılbaşı özel menü';
+      lbTitle.textContent = 'Yılbaşı Özel'; lbDesc.textContent = ''; lbCount.textContent = '';
+      document.getElementById('lbPrev').style.display = document.getElementById('lbNext').style.display = 'none';
+      lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+      document.body.classList.add('lb-lock');
+      document.getElementById('lbClose').focus();
     });
   })();
 
@@ -856,10 +926,9 @@
 
   (function(){
     const as = [...links.querySelectorAll('a:not(.cta)')];
-    const secs = as.map(a => document.querySelector(a.getAttribute('href')));
     addEventListener('scroll', () => {
       const y = scrollY + 140; let cur = -1;
-      secs.forEach((s,i) => { if (s && s.offsetTop <= y) cur = i; });
+      as.forEach((a,i) => { const s = document.querySelector(a.getAttribute('href')); if (s && s.offsetTop <= y) cur = i; });
       as.forEach((a,i) => a.classList.toggle('active', i === cur));
     }, {passive:true});
   })();
@@ -888,10 +957,8 @@
     document.getElementById('promoCall').addEventListener('click', hide);
     promo.addEventListener('click', e => { if (e.target === promo) hide(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && promo.classList.contains('open')) hide(); });
-    // Görsel yüklenince kısa bir gecikmeyle göster. Yüklenmezse hiç açma.
-    const ready = () => setTimeout(show, 1200);
-    if (img.complete && img.naturalWidth) ready();
-    else { img.addEventListener('load', ready); img.addEventListener('error', () => promo.remove()); }
+    // Görsel yüklenirse 1,2 sn sonra göster; hiçbir uzantı bulunamazsa popup'ı sil
+    loadFirst(img, PROMO_FILES, () => setTimeout(show, 1200), () => promo.remove());
   })();
 
   const io = new IntersectionObserver(es => es.forEach(e => {
