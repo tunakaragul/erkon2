@@ -1,0 +1,7 @@
+
+{
+  "redirects": [
+    { "source": "/menu", "destination": "/", "permanent": true },
+    { "source": "/menu/", "destination": "/", "permanent": true }
+  ]
+}
